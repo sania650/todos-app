@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Task Manager</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="auth-page">
+    <div class="login-container">
+        <form action="/login_action" method="POST" class="login-form">
+            <h2>Welcome Back</h2>
+            <p>Please enter your credentials to access your dashboard</p>
+
+            {% with messages = get_flashed_messages() %}
+              {% if messages %}
+                <div style="color: #ff4d4d; font-size: 0.85rem; margin-bottom: 10px; text-align: center;">
+                  {{ messages[0] }}
+                </div>
+              {% endif %}
+            {% endwith %}
+
+            <div class="input-group">
+                <input type="text" id="username" name="username" required placeholder=" ">
+                <label for="username">Email or Username</label>
+            </div>
+
+            <div class="input-group">
+                <input type="password" id="password" name="password" required placeholder=" ">
+                <label for="password">Password</label>
+                <span class="toggle-eye" onclick="toggleVisibility('password', this)">👁️</span>
+            </div>
+
+            <button type="submit" class="login-btn">Log In</button>
+
+            <p class="signup-link">
+                Don't have an account? <a href="/signup">Sign Up</a>
+            </p>
+        </form>
+    </div>
+
+    <script>
+        function toggleVisibility(inputId, eyeIcon) {
+            const inputField = document.getElementById(inputId);
+            if (inputField.type === "password") {
+                inputField.type = "text";
+                eyeIcon.innerHTML = "🙈"; 
+            } else {
+                inputField.type = "password";
+                eyeIcon.innerHTML = "👁️";
+            }
+        }
+    </script>
+</body>
+</html>

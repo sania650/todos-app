@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="auth-page">
+    <div class="login-container"> 
+        <form action="/signup" method="POST" class="login-form" >
+            <h2>Create Account</h2>
+            <p>Please fill in your details</p>
+            <div class="input-group">
+                <input type="text" id="fullname" name="fullname" required placeholder="">
+                <label for="fullname">Fullname</label>
+            </div>
+            
+            <div class="input-group">
+                <input type="text" id="fname" name="username" required>
+                <label for="fname">Email or Username</label>
+            </div>
+
+            <div class="input-group">
+                <input type="date" name="dob" id="dob" required onchange="calculateAge('dob', 'age')">
+                <label for="dob">Date of Birth</label>
+            
+            </div>
+
+            <div class="input-group">
+                <input type="number" id="age" name="age" readonly placeholder="">
+                <label for="age">Age</label>
+            </div>
+
+<div class="input-group">
+    <label for="profile-pic" class="file-label">Upload a profile</label>
+        <input type="file" id="profile-pic" name="profile-pic" accept="image/*">
+    </div>
+    <div class="input-group">
+        <input type="tel" id="phone" name="phone" pattern="[0-9]{10}" maxlength="10" placeholder="" required>
+                <label for="phone">Phone Number</label></div>
+
+            <div class="input-group">
+                <input type="password" id="password" name="password" required>
+                <label for="password">Password</label>
+                <span class="toggle-eye" onclick="toggleVisibility('password', this)">👁️</span>
+            </div>
+
+            <div class="input-group">
+                <input type="password" id="confirm-password" required>
+                <label for="confirm-password">Confirm Password</label>
+                <span class="toggle-eye" onclick="toggleVisibility('confirm-password', this)">👁️</span>
+            </div>
+
+            <p id="message"></p> 
+
+            <button type="submit" class="login-btn">Register</button>
+            
+            <p class="signup-link">Already have an account? <a href="/login">Log In</a></p>
+        </form>
+    </div>
+
+   
+<script>
+    // Function to calculate age - Works for any DOB/Age input pair
+function calculateAge(dobId, ageId) {
+    const dobValue = document.getElementById(dobId).value;
+    const ageInput = document.getElementById(ageId);
+
+    if (dobValue) {
+        const birthDate = new Date(dobValue);
+        const today = new Date();
+        let age = today.getFullYear() - birthDate.getFullYear();
+        const monthDiff = today.getMonth() - birthDate.getMonth();
+        
+        if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDate.getDate())) {
+            age--;
+        }
+        ageInput.value = age >= 0 ? age : 0;
+    }
+}
+
+
+
+
+
+
+// toggle eye
+    // Password Visibility Toggle
+function toggleVisibility(inputId, eyeIcon) {
+    const inputField = document.getElementById(inputId);
+    if (inputField.type === "password") {
+        inputField.type = "text";
+        eyeIcon.innerHTML = "🙈"; 
+    } else {
+        inputField.type = "password";
+        eyeIcon.innerHTML = "👁️";
+    }
+}
+     // confirm password while typing the password match 
+    
+    window.onload = function() {
+    // 1. Password Validation Logic
+    const pass = document.getElementById('password');
+    const confirmPass = document.getElementById('confirm-password');
+    const message = document.getElementById('message');
+
+    function validatePasswords() {
+        const val2 = confirmPass.value;
+        if (val2.length === 0) {
+            message.textContent = "";
+            return;
+        }
+        if (pass.value === val2) {
+            message.textContent = "✔ Passwords match";
+            message.style.color = "#00ff88";
+        } else {
+            message.textContent = "✖ Passwords do not match";
+            message.style.color = "#ff4d4d";
+        }
+    }
+    pass.addEventListener('input', validatePasswords);
+    confirmPass.addEventListener('input', validatePasswords);
+
+    // 2. Set Max Date for DOB (No future births)
+    const dobInput = document.getElementById('dob');
+    if(dobInput) {
+        dobInput.max = new Date().toISOString().split("T")[0];
+    }
+};
+
+      //Passwords match" message appear instantly as the user types
+    window.onload = function() {
+        const pass = document.getElementById('password');
+        const confirmPass = document.getElementById('confirm-password');
+        const message = document.getElementById('message');
+
+        function validatePasswords() {
+            const val1 = pass.value;
+            const val2 = confirmPass.value;
+
+            // 1. If Confirm field is empty, clear the message
+            if (val2.length === 0) {
+                message.textContent = "";
+                return;
+            }
+
+            // 2. Real-time comparison
+            if (val1 === val2) {
+                message.textContent = "✔ Passwords match";
+                message.style.color = "#00ff88"; // Neon Green
+                message.style.fontSize = "0.85rem";
+                message.style.fontWeight = "bold";
+            } else {
+                message.textContent = "✖ Passwords do not match";
+                message.style.color = "#ff4d4d"; // Red
+                message.style.fontSize = "0.85rem";
+            }
+        }
+
+        // 'input' event is faster and smoother than 'keyup'
+        pass.addEventListener('input', validatePasswords);
+        confirmPass.addEventListener('input', validatePasswords);
+    };//PASSWORD MATCH ON CONFIRM PASSWORD
+
+//
+
+
+</script>
+       
+</body>
+</html>
+

@@ -1,0 +1,674 @@
+/* 1. Basic Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content:flex-start;
+    overflow-y: auto;
+    padding-top: 50px;           /* Adds space at the top */
+    min-height: 100vh;
+    flex-direction: column; /* Stack header/footer if any *//* Explicitly set horizontal layout */
+    align-items: center; 
+    align-items: stretch;   /* Ensures both sides fill the full height */
+    justify-content: flex-start; /* Start from top so table can scroll down */
+    /* This combines your background logic into one clean block */
+    min-height: 100vh;
+    background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), 
+                url('bg.jpg') no-repeat center center/cover;
+     overflow-x: hidden;     /* Prevents accidental horizontal scrolling */
+}
+
+
+/* Specific layout for Login/Signup pages */
+.auth-page {
+    display: flex;
+    justify-content: center; /* Horizontal centering */
+    align-items: center;     /* Vertical centering */
+    min-height: 100vh;       /* Full height of the screen */
+    margin: 0;
+    padding: 0;
+}
+    
+    
+.dashboard-layout-wrapper { display: flex; gap: 40px; }    
+   
+
+/* Update the existing container style */
+.login-container {
+    background: #a68186;
+    backdrop-filter: blur(15px);
+    padding: 40px;
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column; /* Stack inputs vertically */
+    align-items: center;    /* Center all children horizontally */
+    /* FIX: Force container to be wide */
+    width: 90%;
+    max-width: 500px; 
+    min-width: 500px; /* Prevents it from getting too small */
+     margin: 20px ;
+    height: auto; /* Changed from fit-content to auto */
+   
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    /* Ensure the main container can hold the absolute items */
+
+    position: relative; /* CRITICAL: Allows profile-corner to stay inside */
+    padding-top: 60px;  /* Adds space so title doesn't hit the profile pic */
+
+
+
+}
+
+/* Ensure the card inside centers its text */
+.welcome-card {
+    
+    width: 100%;
+}
+
+/* Make sure the table takes up the full width of the container */
+.data-table {
+    width: 100%;
+    margin: 20px 0;
+    border-collapse: collapse;
+}
+
+/* New class ONLY for the Welcome Page */
+.login-container.wide-container {
+    max-width: 1100px; /* Allows the table to spread out */
+    
+}
+
+/* Ensure table text doesn't wrap */
+.data-table td, .data-table th {
+    white-space: nowrap; 
+    padding: 12px 20px;
+}
+
+
+
+.toggle-eye {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    z-index: 999; /* Higher than input and label */
+    font-size: 1.2rem;
+    user-select: none; /* Prevents text highlighting */
+}
+
+
+
+h2 { margin-bottom: 10px; font-size: 2rem ;color: #ddd; }
+p { margin-bottom: 30px; font-size: 0.9rem; color: #ddd; }
+
+/* 5. Animated Input Groups */
+.input-group {
+    position: relative;
+   
+    width: 100%; 
+
+    margin-bottom: 25px;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 10px 35px 10px 0; /* 35px padding-right for the eye icon */
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid #fff;
+    outline: none;
+    color: #f7fafc;
+    font-size: 1rem;
+}
+
+.input-group label {
+    position: absolute;
+    top: 10px;
+    left: 0;
+    transition: 0.3s;
+    pointer-events: none;
+    color: #bbb;
+}
+
+/* 6. Eye Icon Style */
+#togglePassword {
+    position: absolute;
+    right: 0;
+    top: 10px;
+    cursor: pointer;
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 1.1rem;
+    z-index: 10;
+}
+
+#togglePassword:hover {
+    color: #00d4ff;
+}
+
+/* 7. Floating Label Logic */
+.input-group input:focus ~ label,
+.input-group input:valid ~ label {
+    top: -15px;
+    font-size: 0.8rem;
+    color: #00d4ff;
+}
+
+/* 8. Buttons and Links */
+.options {
+    text-align: right;
+    margin-bottom: 20px;
+}
+
+.forgot-password {
+    color: #ddd;
+    text-decoration: none;
+    font-size: 0.85rem;
+}
+
+
+
+.login-btn:hover {
+    background: #008fb3;
+    transform: translateY(-2px);
+}
+
+.login-btn:active {
+    transform: scale(0.98); /* Makes the button look like it's being pressed */
+}
+
+.header-row {
+        display: flex;
+        justify-content: space-between; /* Pushes text left, profile right */
+        align-items: center;     
+        margin-bottom: 15px;
+        width: 100%;
+        margin-bottom: 20px;
+        color: #ddd;
+  }
+
+    .welcome-text {
+        margin: 0;
+        font-size: 1.5rem;
+        color: #dddede;
+        text-align:center;
+    }
+
+    /* Updated inline profile corner (no longer absolute) */
+    .profile-corner-inline {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 10px;
+        background: hsl(352, 24%, 51%);
+        padding: 5px 12px;
+        border-radius: 30px;
+    }
+
+    .profile-box {
+        width: 35px;
+        height: 35px;
+        border: 1.5px solid #00d4ff;
+        border-radius: 50%;
+        overflow: hidden;
+    }
+
+    .profile-fullname {
+        margin: 0;
+        font-size: 0.85rem;
+        color: white;
+        white-space: nowrap;
+    }
+
+    /* Keep the container relative but remove large padding-top */
+    .login-container.wide-container {
+        position: relative;
+        padding-top: 30px; 
+    }
+
+
+.signup-link { margin-top: 20px; }
+.signup-link a { color: #00d4ff; text-decoration: none; font-weight: bold; }
+
+/* Allows the container to scroll on smaller screens or long forms */
+body {
+    overflow-y: auto; /* Changed from hidden to allow vertical scrolling */
+}
+
+.error-msg {
+    color: #a81515; /* Red color */
+    background: rgba(255, 77, 77, 0.1); /* Very faint red background */
+    padding: 10px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: bold;
+    margin-bottom: 15px;
+    text-align: center;
+    border: 1px solid #ff4d4d;
+}
+.welcome-card p {
+    text-align: center;/* Ensure the card inside centers its text */
+    margin-bottom: 30px; /* This creates clean space without empty tags */
+}
+
+/* Remove arrows from number input (Chrome, Safari, Edge, Opera) */
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+/* Remove arrows from number input (Firefox) */
+.toggle-eye {
+    position: absolute;
+    right: 0;
+    top: 10px;
+    cursor: pointer;
+    z-index: 10;
+}
+/* Styling the file input group */
+.input-group input[type="file"] {
+    padding: 10px 0;
+    cursor: pointer;
+    color: #bbb;
+    font-size: 0.9rem;
+}
+
+/* Customizing the "Choose File" button inside the input */
+.input-group input[type="file"]::file-selector-button {
+    background: transparent;
+    border: 1px solid #00d4ff;
+    color: #00d4ff;
+    padding: 5px 15px;
+    border-radius: 15px;
+    cursor: pointer;
+    margin-right: 15px;
+    transition: 0.3s;
+}
+
+.input-group input[type="file"]::file-selector-button:hover {
+    background: #00d4ff;
+    color: #fff;
+}
+
+/* Adjusting the label for the file input so it doesn't float away */
+.file-label {
+    position: relative !important; /* Overrides the absolute positioning */
+    display: block;
+    text-align: left;
+    margin-bottom: 5px;
+    color: #00d4ff !important;
+    font-size: 0.8rem !important;
+    top: 0 !important;
+}
+
+/* Make the calendar icon visible and white */
+input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: invert(1); /* Changes black icon to white */
+    cursor: pointer;
+    opacity: 1;
+    z-index: 10;
+}
+
+/* Ensure the input box is clickable even with the label on top */
+.input-group input[type="date"] {
+    cursor: text;
+}
+.input-group {
+    margin-bottom: 20px; /* Reduced from 30px to save space */
+}
+#strength-bar {
+    height: 4px;
+    width: 0%;
+    background-color: #ff4d4d;
+    margin-top: 5px;
+    transition: width 0.4s ease, background-color 0.4s ease;
+    border-radius: 2px;
+}
+
+#strength-bar {
+    height: 4px;
+    width: 0%;
+    background-color: #ff4d4d;
+    margin-top: 5px;
+    transition: width 0.4s ease, background-color 0.4s ease;
+    border-radius: 2px;
+}
+
+#strength-text {
+    font-size: 0.75rem;
+    display: block;
+    margin-top: 5px;
+}
+#message {
+    height: 20px;       /* Reserve space so layout doesn't jump */
+    margin-top: -15px;  /* Pull it closer to the input line */
+    margin-bottom: 15px;
+    display: block;
+    text-align: left;
+    transition: 0.3s ease;
+}
+
+/* Position the corner section */
+.profile-corner {
+        position: absolute;
+        top: 15px;
+        right: 15px;
+        display: flex; /* Makes items sit horizontally */
+        flex-direction: row; /* Horizontal direction */
+        align-items: center; /* Center items vertically relative to each other */
+        gap: 10px; /* Space between the image, name, and button */
+        background: rgba(19, 2, 133, 0.1); /* Optional: subtle background */
+        padding: 5px 10px;
+        border-radius: 30px; /* Pill shape */
+    }
+
+.profile-box {
+        width: 35px; /* Slightly smaller for horizontal layout */
+        height: 35px;
+        border: 1.5px solid #00d4ff;
+        border-radius: 50%; /* Circular look fits better in a row */
+        overflow: hidden;
+        flex-shrink: 0; /* Prevents image from squashing */
+    }
+.profile-fullname {
+        margin: 0; /* Remove default paragraph margins */
+        font-weight: bold;
+        font-size: 0.8rem; /* Smaller text */
+        color: white;
+        white-space: nowrap; /* Keeps name on one line */
+    }
+
+
+.profile-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Ensures the image doesn't stretch */
+}
+
+/* Username text under image */
+.profile-username {
+    color: white;
+    font-weight: bold;
+    font-size: 0.85rem;
+    margin: 8px 0 5px 0;
+    word-wrap: break-word;
+}
+
+/* Styling for the icon-based logout button */
+
+.logout-icon-btn {
+        background: none;
+        border: none;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 5px;
+        transition: all 0.3s ease;
+        border-radius: 50%;
+    }
+
+/* Target the SVG inside the button */
+    .logout-icon-btn svg {
+        width: 18px;
+        height: 18px;
+        stroke: #ff4d4d; /* Red color for logout */
+        transition: stroke 0.3s ease;
+    }
+
+  .logout-icon-btn:hover {
+        background: rgba(44, 135, 209, 0.1); /* Subtle red glow */
+        transform: scale(1.1);
+    }
+
+    .logout-icon-btn:hover svg {
+        stroke: #ff0000; /* Brighter red on hover */
+    }
+
+
+
+    .logout-icon-btn:hover {
+        transform: scale(1.1); /* Slight pop effect on hover */
+        opacity: 0.8;
+    }
+/* Sidebar Specific Layout */
+.dashboard-body {
+    background-color: rgb(239, 233, 233);
+    display: grid !important;
+    flex-direction: row !important;
+    align-items: stretch !important;
+    justify-content: flex-start !important;
+    padding-top: 0 !important;
+    overflow: hidden;
+    grid-template-columns: 260px 1fr; /* Sidebar fixed width, rest is content */
+        grid-template-rows: 80px 1fr;    /* Top bar height, rest is content */
+        height: 100vh;
+        margin: 0;
+}
+/* 1. Full Width Top Bar */
+    .top-bar {
+        grid-column: 1 / span 2; /* Spans across sidebar AND main content */
+        background: white;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0 40px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        z-index: 100;
+    }
+
+.sidebar {
+    width: 300px;/* Fixed width for the left side */
+    min-width: 300px;       /* Prevents shrinking */
+
+    background-color: #a68186; /* Your theme color */
+    border-right: 2px solid rgba(0,0,0,0.2);
+    padding: 30px 20px;
+    display: flex;
+    flex-direction: column;
+    /* --- SCROLL LOGIC START --- */
+    height: 100vh; /* Full screen height */
+    position: sticky;        /* Keeps sidebar fixed while page moves *//* Stays in place when you scroll the right side */
+    top: 0;
+    box-shadow: 5px 0 15px rgba(0,0,0,0.2);
+    overflow-y: auto;        /* Enables vertical scrollbar when needed *//* Scroll bar only appears here if list is long */
+    scrollbar-width: thin;   /* For Firefox */
+    scrollbar-color: #f3f5f5 transparent; /* For Firefox */
+}
+/* Custom Scrollbar Styling for Chrome, Edge, and Safari */
+.sidebar::-webkit-scrollbar {
+    width: 6px;
+}
+
+.sidebar::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+    background-color: rgba(102, 106, 107, 0.5); /* Semi-transparent blue */
+    border-radius: 20px;
+}
+
+.sidebar::-webkit-scrollbar-thumb:hover {
+    background-color: #f3f5f6; /* Brighter on hover */
+}
+
+.sidebar-profile-box {
+    width: 100px;
+    height: 100px;
+    border: radius 20px;
+    margin: 0 auto 15px auto;
+    border: 4px solid #e7e8ea;
+    overflow: hidden;/* This crops the image into a circle */
+    margin: 0 auto 15px auto; /* Centers the circle */
+    background-color: #13e10c; /* Fallback color if image fails */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.sidebar-profile-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* This is CRITICAL: it prevents stretching */
+    display: block;
+}
+
+
+
+
+.info-item {
+    background: rgba(231, 101, 101, 0.2);
+    padding: 12px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+}
+
+.info-label {
+    color: #00d4ff;
+    font-size: 0.75rem;
+    font-weight: bold;
+    display: block;
+    margin-bottom: 4px;
+}
+
+.info-value {
+    color: white;
+    font-size: 0.95rem;
+}
+.login-btn {
+    
+    
+    padding: 8px 12px;
+    border: none;
+    border-radius: 25px;
+    background: #00d4ff;
+    color: #fff;
+    font-size: 0.9rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+    width: auto;           /* Smaller width */
+    min-width: 150px;      /* Optional: keeps it from being too tiny */
+    margin: 20px auto 0;   /* 'auto' left/right is a backup for centering */
+
+}
+
+
+.logout-btn-sidebar {
+    margin:20px auto 0;
+    background: #ff4d4d;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: bold;
+    transition: 0.3s;
+    width: auto; 
+     min-width: 150px;
+    
+}
+.todo-item {
+    background: #8d4242;
+    padding: 12px;
+    margin-top: 10px;
+    border-radius: 8px;
+    border-left: 5px solid #00d4ff;
+    animation: fadeIn 0.3s ease;
+}
+
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.status-box {
+    flex-direction:column;
+    max-width: 200px;
+    padding: 20px;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    text-align: center;
+    transition: all 0.3s ease;
+    border-left: 6px solid #00d4ff;
+    border-bottom: 4px solid #00d4ff;
+}
+
+.status-box:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+}
+
+.pending-box {
+    border-left-color: #ff4d4d; /* Red/Orange for pending */
+}
+
+.status-label {
+    display: block;
+    font-size: 0.8rem;
+    color: #666;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+}
+.status-sidebar {
+    position:relative;
+ top: 20px; float: right; 
+ margin-right: 20px; z-index: 100;
+        margin: 10px auto;
+         /* Keeps the boxes visible if the list gets long */
+}
+.status-number {
+    font-size: 2rem;
+    font-weight: bold;
+    color: #000000;
+}
+/* The container that holds everything */
+.dashboard-body {
+    display: flex;
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+    background-color: #f7f4f5; /* Your theme background */
+    overflow: hidden; /* Prevents double scrollbars */
+}
+
+/* The scrollable area to the right of the sidebar */
+.main-content {
+    flex: 1; /* Takes up all remaining width */
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto; /* Allows only the content to scroll */
+    position: relative;
+}
+
+/* Ensures the Top Bar stays at the top while you scroll tasks */
+.top-bar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    width: 100%;
+    box-sizing: border-box; /* Prevents padding from adding to width */
+}
+
+/* Responsive container for the actual Todo List and Status boxes */
+.dashboard-inner-container {
+    display: flex;
+    padding: 40px;
+    gap: 40px;
+    justify-content: flex-start;
+    align-items: flex-start;
+    flex-wrap: wrap; /* Helps on smaller screens */
+}
