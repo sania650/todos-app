@@ -18,13 +18,13 @@ Profile Customization: Update user details and profile photos.
 Dynamic UI: Real-time task deletion and status updates using JavaScript Fetch API.
 
 🛠️ Tech Stack
-Backend: Python (Flask)
+Backend: Python (Flask routes)-The "Brain" that decides what happens when you click a button.
 
-Database: MySQL
+Database: MySQL-Permanent storage (The "Memory").
 
-ORM: SQLAlchemy
+ORM: SQLAlchemy- Translates Python code into SQL commands.
 
-Frontend: HTML5, CSS3, JavaScript
+Frontend: HTML5, CSS3, JavaScript-The "Assistant" that updates the screen instantly.
 
 Environment: Virtual Environments (.venv)
 📦 Installation & Setup
@@ -37,6 +37,7 @@ cd sania-proj
 python -m venv .venv
 # Activate it (Windows)
 .venv\Scripts\activate
+If you ever move your project to a new computer or delete your .venv folder, you can reinstall everything in one go with: pip install -r requirements.txt
 
 3. Install Dependencies
 # You only need to do this once (unless you move to a new machine).
@@ -46,8 +47,8 @@ pip install flask flask_sqlalchemy pymysql
 # Open MySQL Workbench ; DATABASE : logind;
 
 5. How to Run
- #Ensure your virtual environment is active (.venv)& Start the Flask server
- python app.py
+#Ensure your virtual environment is active (.venv)& Start the Flask server
+python app.py
 
 6. Open your browser and go to: http://127.0.0.1:5000
 
